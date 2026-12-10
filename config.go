@@ -92,6 +92,15 @@ var devices = []deviceConfig{
 		Authorized:        true,
 	},
 	{
+		Name:              "luna",
+		DeviceID:          "nxShZtes1S11CNTRL",
+		Hostname:          "luna",
+		FQDN:              "luna.tailb35748.ts.net",
+		Tags:              []string{"tag:server"},
+		KeyExpiryDisabled: true,
+		Authorized:        true,
+	},
+	{
 		Name:              "magpie",
 		DeviceID:          "n49eMmw3F311CNTRL",
 		Hostname:          "magpie",
@@ -123,6 +132,15 @@ var devices = []deviceConfig{
 		// IPv6 upstream, so v6 destinations fall back to v4 rather than
 		// leaking out of the client's local interface.
 		SubnetRoutes:      []string{"10.4.0.0/23", "0.0.0.0/0", "::/0"},
+		KeyExpiryDisabled: true,
+		Authorized:        true,
+	},
+	{
+		Name:              "sol",
+		DeviceID:          "nVeA3bvvMh11CNTRL",
+		Hostname:          "sol",
+		FQDN:              "sol.tailb35748.ts.net",
+		Tags:              []string{"tag:server"},
 		KeyExpiryDisabled: true,
 		Authorized:        true,
 	},
