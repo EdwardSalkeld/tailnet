@@ -28,10 +28,11 @@
 		{
 			// The router carries traffic for every LAN device that does not
 			// run Tailscale, so it gets only what those devices need: the
-			// web services, which all sit behind nginx on the servers.
+			// web services, which all sit behind nginx on the servers, and
+			// ping, so a LAN device can tell whether a server is reachable.
 			"src": ["tag:router"],
 			"dst": ["tag:server"],
-			"ip":  ["tcp:80", "tcp:443"],
+			"ip":  ["tcp:80", "tcp:443", "icmp:*"],
 		},
 		{
 			"src": ["tag:ci"],
