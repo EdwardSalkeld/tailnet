@@ -144,6 +144,19 @@ var devices = []deviceConfig{
 		KeyExpiryDisabled: true,
 		Authorized:        true,
 	},
+	{
+		// The home router. LAN devices that do not run Tailscale reach tailnet
+		// addresses through it: it forwards their traffic and rewrites the
+		// source to its own tailnet address, so the policy sees them as this
+		// device.
+		Name:              "opnsense",
+		DeviceID:          "nwCPt1C6wT11CNTRL",
+		Hostname:          "opnsense",
+		FQDN:              "opnsense.tailb35748.ts.net",
+		Tags:              []string{"tag:router"},
+		KeyExpiryDisabled: true,
+		Authorized:        true,
+	},
 }
 
 func boolPtr(value bool) *bool {

@@ -26,6 +26,14 @@
 			"ip":  ["*"],
 		},
 		{
+			// The router carries traffic for every LAN device that does not
+			// run Tailscale, so it gets only what those devices need: the
+			// web services, which all sit behind nginx on the servers.
+			"src": ["tag:router"],
+			"dst": ["tag:server"],
+			"ip":  ["tcp:80", "tcp:443"],
+		},
+		{
 			"src": ["tag:ci"],
 			"dst": ["tag:ci-allowed"],
 			"ip":  ["*"],
@@ -51,6 +59,7 @@
 		"tag:iac":        ["autogroup:admin"],
 		"tag:personal":   ["tag:iac"],
 		"tag:server":     ["tag:iac"],
+		"tag:router":     ["tag:iac"],
 		"tag:untrusted":  ["tag:iac"],
 		"tag:ci":         ["tag:iac", "tag:ci"],
 		"tag:ci-allowed": ["tag:iac"],
