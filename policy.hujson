@@ -59,9 +59,24 @@
 			"accept": ["tag:ci-allowed:22"],
 		},
 		{
+			"src": "tag:ci",
+			"srcPostureAttrs": {"node:tsVersion": "1.104.2"},
+			"deny": ["tag:ci-allowed:22"],
+		},
+		{
+			"src": "tag:server",
+			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
+			"accept": ["tag:server:443"],
+		},
+		{
 			"src": "tag:router",
 			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
 			"accept": ["tag:server:443"],
+		},
+		{
+			"src": "tag:router",
+			"srcPostureAttrs": {"node:tsVersion": "1.104.2"},
+			"deny": ["tag:server:443"],
 		},
 	],
 
