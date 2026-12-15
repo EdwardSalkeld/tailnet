@@ -1,4 +1,12 @@
 {
+	// Require the hybrid-capable client on every tailnet grant.
+	"postures": {
+		"posture:hybrid-client": {
+			"assertions": ["node:tsVersion >= '1.106.0'"],
+		},
+	},
+	"defaultSrcPosture": ["posture:hybrid-client"],
+
 	"grants": [
 		{
 			"src": ["tag:personal"],
@@ -31,6 +39,44 @@
 			"src": ["tag:ci"],
 			"dst": ["tag:ci-allowed"],
 			"ip":  ["*"],
+		},
+	],
+
+	"tests": [
+		{
+			"src": "tag:personal",
+			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
+			"accept": ["tag:server:443"],
+		},
+		{
+			"src": "tag:personal",
+			"srcPostureAttrs": {"node:tsVersion": "1.104.2"},
+			"deny": ["tag:server:443"],
+		},
+		{
+			"src": "tag:ci",
+			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
+			"accept": ["tag:ci-allowed:22"],
+		},
+		{
+			"src": "tag:ci",
+			"srcPostureAttrs": {"node:tsVersion": "1.104.2"},
+			"deny": ["tag:ci-allowed:22"],
+		},
+		{
+			"src": "tag:server",
+			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
+			"accept": ["tag:server:443"],
+		},
+		{
+			"src": "tag:router",
+			"srcPostureAttrs": {"node:tsVersion": "1.106.0"},
+			"accept": ["tag:server:443"],
+		},
+		{
+			"src": "tag:router",
+			"srcPostureAttrs": {"node:tsVersion": "1.104.2"},
+			"deny": ["tag:server:443"],
 		},
 	],
 
