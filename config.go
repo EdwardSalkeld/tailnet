@@ -125,8 +125,9 @@ var devices = []deviceConfig{
 		FQDN:     "partridge.tailb35748.ts.net",
 		Tags:     []string{"tag:server"},
 		// The NixOS host advertises the less-specific 10.4.0.0/23 so clients
-		// already on 10.4.1.0/24 retain their direct LAN route. Policy below
-		// grants access only to the actual 10.4.1.0/24 LAN.
+		// already on 10.4.1.0/24 retain their direct LAN route. Only personal
+		// devices may use it: no grant gives servers the LAN, so Falcon, the
+		// one server outside the house, cannot reach it.
 		//
 		// 0.0.0.0/0 and ::/0 approve Partridge as an exit node. Home has no
 		// IPv6 upstream, so v6 destinations fall back to v4 rather than
