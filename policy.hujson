@@ -11,13 +11,6 @@
 			"ip":  ["*"],
 		},
 		{
-			// Partridge advertises 10.4.0.0/23 to preserve direct LAN routing
-			// for clients already on 10.4.1.0/24. Only expose the home LAN.
-			"src": ["tag:server"],
-			"dst": ["10.4.1.0/24"],
-			"ip":  ["*"],
-		},
-		{
 			// Exit node use is not covered by the "*" destination above; it has
 			// to name autogroup:internet. Applies to Partridge (home) and
 			// Falcon (Hetzner) alike.
